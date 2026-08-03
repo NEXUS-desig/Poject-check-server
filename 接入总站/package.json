@@ -1,0 +1,14 @@
+{
+  "name": "monitor-client",
+  "version": "1.0.0",
+  "description": "服务器资源监控 - 远程客户端 (独立部署版)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "systeminformation": "^5.22.0"
+  }
+}

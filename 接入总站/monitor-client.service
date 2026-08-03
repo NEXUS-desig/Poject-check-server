@@ -1,0 +1,33 @@
+# ========================================
+# Linux systemd 服务配置
+# 将此文件复制到 /etc/systemd/system/ 下实现开机自启
+#
+# 安装步骤:
+#   1. 将整个 monitor-client 文件夹上传到服务器 (例如 /opt/monitor-client)
+#   2. cd /opt/monitor-client && npm install
+#   3. 修改下方 ExecStart 路径和 config.json 中的总部地址
+#   4. sudo cp monitor-client.service /etc/systemd/system/
+#   5. sudo systemctl daemon-reload
+#   6. sudo systemctl enable monitor-client
+#   7. sudo systemctl start monitor-client
+#
+# 常用命令:
+#   sudo systemctl status monitor-client   # 查看状态
+#   sudo systemctl restart monitor-client  # 重启
+#   sudo journalctl -u monitor-client -f   # 查看实时日志
+# ========================================
+
+[Unit]
+Description=Server Resource Monitor Client
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/monitor-client
+ExecStart=/usr/bin/node /opt/monitor-client/index.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

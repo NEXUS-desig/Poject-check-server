@@ -1,0 +1,300 @@
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-card: #131826;
+  --bg-card-hover: #1a2033;
+  --border: #1e2638;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-green: #22c55e;
+  --accent-yellow: #eab308;
+  --accent-red: #ef4444;
+  --accent-blue: #3b82f6;
+  --accent-purple: #8b5cf6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ===== 头部 ===== */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-stats {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.header-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-stat .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.traffic-stat {
+  gap: 10px;
+  font-weight: 600;
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+
+.dot.online { background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); }
+.dot.offline { background: var(--accent-red); }
+
+/* ===== 服务器卡片网格 ===== */
+.server-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 20px;
+}
+
+.server-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.server-card:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+
+.server-card.offline {
+  opacity: 0.6;
+}
+
+/* 卡片头部 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.server-name {
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-badge {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.status-badge.online {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--accent-green);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status-badge.offline {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--accent-red);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.server-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* 资源指标行 */
+.metric-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.metric {
+  background: var(--bg-card-hover);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.metric-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.metric-value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.metric-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.metric-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.usage-low { background: var(--accent-green); }
+.usage-mid { background: var(--accent-yellow); }
+.usage-high { background: var(--accent-red); }
+
+/* 磁盘列表 */
+.disk-list {
+  margin-top: 8px;
+}
+
+.disk-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.disk-item:last-child {
+  border-bottom: none;
+}
+
+.disk-mount {
+  color: var(--text-secondary);
+  font-family: monospace;
+}
+
+.disk-usage {
+  font-weight: 500;
+}
+
+/* 网络信息 */
+.net-section {
+  margin-top: 8px;
+}
+
+.net-info {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.net-total {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.net-arrow {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.net-in { color: var(--accent-green); }
+.net-out { color: var(--accent-blue); }
+
+.net-total-val {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.net-rate {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.net-interfaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.net-iface {
+  font-family: monospace;
+}
+
+/* 图表区域 */
+.chart-container {
+  margin-top: 12px;
+  height: 120px;
+  position: relative;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+
+.empty-state p {
+  font-size: 14px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .server-grid {
+    grid-template-columns: 1fr;
+  }
+  .metric-row {
+    grid-template-columns: 1fr;
+  }
+}
